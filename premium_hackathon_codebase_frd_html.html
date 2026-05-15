@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Airline AI Platform - Functional Requirement Document</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #7C3AED;
+      --secondary: #06B6D4;
+      --accent: #EC4899;
+      --bg: #020617;
+      --surface: rgba(15, 23, 42, 0.82);
+      --text: #F8FAFC;
+      --muted: #CBD5E1;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(124,58,237,0.28), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(236,72,153,0.22), transparent 28%),
+        linear-gradient(135deg, #020617, #0f172a, #111827);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+      padding-bottom: 80px;
+    }
+
+    .container {
+      width: 94%;
+      max-width: 1500px;
+      margin: auto;
+      padding-top: 40px;
+    }
+
+    .hero {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 34px;
+      padding: 80px 60px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 0 60px rgba(124,58,237,0.35);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 45px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      top: -120px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(6,182,212,0.18), transparent 70%);
+    }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 4.2rem;
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #06B6D4, #EC4899, #A855F7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.6rem;
+      color: #93C5FD;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      background: linear-gradient(90deg, #7C3AED, #EC4899);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 0 20px rgba(236,72,153,0.2);
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 45px;
+      margin-bottom: 35px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    }
+
+    h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.3rem;
+      margin-bottom: 28px;
+      color: #67E8F9;
+      border-left: 8px solid var(--accent);
+      padding-left: 22px;
+    }
+
+    h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.45rem;
+      margin-top: 28px;
+      margin-bottom: 18px;
+      color: #C084FC;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    ul {
+      padding-left: 24px;
+      color: var(--muted);
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      overflow: hidden;
+      border-radius: 20px;
+    }
+
+    th {
+      background: linear-gradient(90deg, #7C3AED, #06B6D4);
+      color: white;
+      padding: 18px;
+      text-align: left;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    td {
+      padding: 18px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: #E2E8F0;
+    }
+
+    .diagram {
+      margin-top: 30px;
+      background: #0F172A;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 35px;
+      overflow-x: auto;
+      color: #67E8F9;
+      font-family: monospace;
+      white-space: pre-wrap;
+      box-shadow: inset 0 0 30px rgba(6,182,212,0.08);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 25px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 22px;
+      padding: 28px;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 30px rgba(236,72,153,0.18);
+    }
+
+    .card h4 {
+      font-family: 'Montserrat', sans-serif;
+      color: #67E8F9;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 60px;
+      color: #94A3B8;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <section class="hero">
+    <h1>Enterprise Airline AI Operations Platform</h1>
+    <h2>Functional Requirement Document (FRD) — Generated from Hackathon Codebase</h2>
+
+    <div class="badge-row">
+      <span class="badge">React + Vite</span>
+      <span class="badge">Supabase Backend</span>
+      <span class="badge">AI Operations</span>
+      <span class="badge">WCAG Compliance</span>
+      <span class="badge">Premium Enterprise UI</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>1. Executive Summary</h2>
+
+    <p>
+      The Enterprise Airline AI Operations Platform is an integrated aviation intelligence ecosystem combining baggage policy intelligence, accessibility validation, and automated testing workflows.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h4>Frontend Architecture</h4>
+        <p>Modern React.js frontend with modular pages, reusable components, responsive layouts, and enterprise-ready UI structure.</p>
+      </div>
+
+      <div class="card">
+        <h4>Backend Integration</h4>
+        <p>Supabase backend with authentication, database management, storage, realtime capabilities, and edge function integrations.</p>
+      </div>
+
+      <div class="card">
+        <h4>Enterprise AI Workflows</h4>
+        <p>Integrated AI-driven baggage intelligence, accessibility compliance validation, and automated QA workflows.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>2. Business Objectives</h2>
+
+    <table>
+      <tr>
+        <th>Objective</th>
+        <th>Description</th>
+      </tr>
+      <tr>
+        <td>Operational Efficiency</td>
+        <td>Reduce manual baggage and testing effort</td>
+      </tr>
+      <tr>
+        <td>AI Governance</td>
+        <td>Ensure safe and grounded AI responses</td>
+      </tr>
+      <tr>
+        <td>Accessibility Compliance</td>
+        <td>Enforce WCAG 2.2 AA validation</td>
+      </tr>
+      <tr>
+        <td>Auditability</td>
+        <td>Maintain complete operational logs</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>3. Use Case 1 — IATA Baggage Policy Workflow</h2>
+
+    <h3>User Roles & Responsibilities</h3>
+
+    <table>
+      <tr>
+        <th>Role</th>
+        <th>Responsibilities</th>
+      </tr>
+      <tr>
+        <td>Customer Support Agent</td>
+        <td>Retrieve baggage rules and answer customer queries</td>
+      </tr>
+      <tr>
+        <td>Operations Manager</td>
+        <td>Validate baggage operational policies</td>
+      </tr>
+      <tr>
+        <td>Compliance Auditor</td>
+        <td>Review AI-generated baggage responses</td>
+      </tr>
+    </table>
+
+    <h3>Workflow Controls & Compliance</h3>
+
+    <ul>
+      <li>AI restricted only to official IATA baggage documents</li>
+      <li>No external internet retrieval</li>
+      <li>Every query and response logged</li>
+      <li>Confidence-based response validation</li>
+      <li>Hallucination prevention guardrails</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>4. Use Case 2 — Accessibility Checker Workflow</h2>
+
+    <h3>Functional Capabilities</h3>
+
+    <ul>
+      <li>WCAG 2.2 AA validation</li>
+      <li>Color contrast analysis</li>
+      <li>Screen reader validation</li>
+      <li>ARIA attribute analysis</li>
+      <li>Keyboard navigation validation</li>
+      <li>Accessibility remediation suggestions</li>
+    </ul>
+
+    <h3>Reference Standard</h3>
+    <p>https://webaim.org/articles/contrast/</p>
+  </section>
+
+
+  <section class="section">
+    <h2>5. Codebase Analysis</h2>
+
+    <table>
+      <tr>
+        <th>Layer</th>
+        <th>Detected Technology</th>
+      </tr>
+      <tr>
+        <td>Frontend</td>
+        <td>React.js + TypeScript + Vite</td>
+      </tr>
+      <tr>
+        <td>UI Structure</td>
+        <td>Component-based architecture</td>
+      </tr>
+      <tr>
+        <td>Backend</td>
+        <td>Supabase</td>
+      </tr>
+      <tr>
+        <td>Database</td>
+        <td>PostgreSQL via Supabase</td>
+      </tr>
+      <tr>
+        <td>API Layer</td>
+        <td>Supabase Edge Functions</td>
+      </tr>
+      <tr>
+        <td>Project Structure</td>
+        <td>src/components, src/pages, supabase/functions, migrations</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>6. Functional Modules</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h4>IATA Baggage Query Engine</h4>
+        <ul>
+          <li>Semantic baggage policy search</li>
+          <li>AI-generated summaries</li>
+          <li>Document-grounded responses</li>
+          <li>Audit logging</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Accessibility Validation</h4>
+        <ul>
+          <li>WCAG validation</li>
+          <li>Contrast checking</li>
+          <li>ARIA validation</li>
+          <li>Accessibility recommendations</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Automated QA Workflow</h4>
+        <ul>
+          <li>Browser automation</li>
+          <li>Release note generation</li>
+          <li>Execution tracking</li>
+          <li>Historical reporting</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>7. High-Level Architecture Diagram</h2>
+
+    <div class="diagram">
+ ┌─────────────────────────────────────┐
+ │ React + Vite Enterprise Frontend    │
+ │ Pages + Components + Material UI    │
+ └─────────────────┬───────────────────┘
+                   │
+                   ▼
+ ┌─────────────────────────────────────┐
+ │ Supabase API & Authentication Layer │
+ │ JWT + Realtime + Edge Functions     │
+ └─────────────────┬───────────────────┘
+                   │
+ ┌─────────────────┼───────────────────┐
+ ▼                 ▼                   ▼
+┌───────────┐ ┌──────────────┐ ┌──────────────┐
+│ AI Search │ │ Accessibility│ │ QA Automation│
+│ Engine    │ │ Validator    │ │ Engine       │
+└─────┬─────┘ └──────┬───────┘ └──────┬───────┘
+      │              │                │
+      ▼              ▼                ▼
+ ┌─────────────────────────────────────┐
+ │ PostgreSQL + Document Repository    │
+ │ Vector Metadata + Audit Logs        │
+ └─────────────────────────────────────┘
+    </div>
+  </section>
+
+<section class="section">
+    <h2>8. Sequence Diagram</h2>
+
+    <div class="diagram">
+╔══════════════╗      ╔════════════════════╗      ╔════════════════════╗
+║     User     ║      ║   React Frontend  ║      ║   Supabase Auth   ║
+╚══════╤═══════╝      ╚═════════╤══════════╝      ╚═════════╤══════════╝
+       │                                │                            │
+       │──────── Open Platform ───────▶│                            │
+       │                                │──── Authenticate User ───▶│
+       │                                │◀──── Authentication OK ───│
+       │                                │                            │
+       │                                │──── Submit AI Query ─────▶ API Layer
+       │                                │                            │
+       │                                │◀──── Query Acknowledged ──│
+       │                                │                            │
+       │                                │──── Retrieve Context ────▶ AI Retrieval Service
+       │                                │                            │
+       │                                │◀──── Relevant Chunks ───── Knowledge Repository
+       │                                │                            │
+       │                                │──── Store Logs ──────────▶ Audit Logger
+       │                                │                            │
+       │                                │◀──── Persist Data ──────── PostgreSQL
+       │                                │                            │
+       │◀──── AI Response + Citations ─│                            │
+       │                                │                            │
+
+═══════════════════════════════════════════════════════════════════════════════
+FLOW SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+1. User authenticates using Supabase Authentication.
+2. React frontend sends AI baggage query to API layer.
+3. AI Retrieval Service fetches grounded data from Knowledge Repository.
+4. Audit logs are persisted into PostgreSQL.
+5. AI-generated response is returned to the frontend with citations.
+    </div>
+</section>
+
+<section class="section">
+    <h2>9. Class Diagram</h2>
+
+    <div class="diagram">
+╔══════════════════════════════════════════════════════════════════════╗
+║                              USER                                  ║
+╠══════════════════════════════════════════════════════════════════════╣
+║ - userId : UUID                                                    ║
+║ - fullName : String                                                ║
+║ - email : String                                                   ║
+║ - role : String                                                    ║
+║ - createdAt : Timestamp                                            ║
+╠══════════════════════════════════════════════════════════════════════╣
+║ + authenticate()                                                   ║
+║ + submitQuery()                                                    ║
+║ + viewReports()                                                    ║
+╚══════════════════════════════════════════════════════════════════════╝
+                │
+                │ submits
+                ▼
+╔══════════════════════════════════════════════════════════════════════╗
+║                        QUERY REQUEST                               ║
+╠══════════════════════════════════════════════════════════════════════╣
+║ - queryId : UUID                                                   ║
+║ - queryText : String                                               ║
+║ - createdAt : Timestamp                                            ║
+║ - queryType : String                                               ║
+║ - status : String                                                  ║
+╠══════════════════════════════════════════════════════════════════════╣
+║ + validateQuery()                                                  ║
+║ + processQuery()                                                   ║
+╚══════════════════════════════════════════════════════════════════════╝
+                │
+                │ generates
+                ▼
+╔══════════════════════════════════════════════════════════════════════╗
+║                         AI RESPONSE                                ║
+╠══════════════════════════════════════════════════════════════════════╣
+║ - responseId : UUID                                                ║
+║ - responseText : String                                            ║
+║ - confidenceScore : Decimal                                        ║
+║ - generatedAt : Timestamp                                          ║
+║ - citationReference : String                                       ║
+╠══════════════════════════════════════════════════════════════════════╣
+║ + generateSummary()                                                ║
+║ + attachCitation()                                                 ║
+║ + validateConfidence()                                             ║
+╚══════════════════════════════════════════════════════════════════════╝
+                │
+                │ audited by
+                ▼
+╔══════════════════════════════════════════════════════════════════════╗
+║                          AUDIT LOG                                 ║
+╠══════════════════════════════════════════════════════════════════════╣
+║ - logId : UUID                                                     ║
+║ - actionType : String                                              ║
+║ - createdAt : Timestamp                                            ║
+║ - performedBy : UUID                                               ║
+║ - status : String                                                  ║
+╠══════════════════════════════════════════════════════════════════════╣
+║ + saveLog()                                                        ║
+║ + exportAudit()                                                    ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════
+SUPPORTING ENTERPRISE MODULES
+═══════════════════════════════════════════════════════════════════════
+
+╔════════════════════════════╗
+║ ACCESSIBILITY REPORT       ║
+╠════════════════════════════╣
+║ - reportId : UUID          ║
+║ - wcagScore : Decimal      ║
+║ - violations : Integer     ║
+╠════════════════════════════╣
+║ + validateWCAG()           ║
+║ + generateFixSuggestions() ║
+╚════════════════════════════╝
+
+╔════════════════════════════╗
+║ TEST EXECUTION             ║
+╠════════════════════════════╣
+║ - executionId : UUID       ║
+║ - executionStatus : String ║
+║ - executedAt : Timestamp   ║
+╠════════════════════════════╣
+║ + runAutomation()          ║
+║ + generateReleaseNotes()   ║
+╚════════════════════════════╝
+    </div>
+  </section>
+
+<section class="section">
+    <h2>10. ER Diagram</h2>
+
+    <div class="diagram">
+═══════════════════════════════════════════════════════════════════════════════
+                           ENTERPRISE ER DIAGRAM
+═══════════════════════════════════════════════════════════════════════════════
+
+┌──────────────────────────────┐
+│            USERS             │
+├──────────────────────────────┤
+│ PK  user_id                  │
+│     full_name                │
+│     email                    │
+│     role                     │
+│     created_at               │
+└──────────────┬───────────────┘
+               │ 1
+               │
+               │
+               │ M
+┌──────────────▼───────────────┐
+│         AI_QUERIES           │
+├──────────────────────────────┤
+│ PK  query_id                 │
+│ FK  user_id                  │
+│     query_text               │
+│     query_type               │
+│     created_at               │
+│     query_status             │
+└──────────────┬───────────────┘
+               │ 1
+               │
+               │
+               │ 1
+┌──────────────▼───────────────┐
+│        AI_RESPONSES          │
+├──────────────────────────────┤
+│ PK  response_id              │
+│ FK  query_id                 │
+│     response_text            │
+│     confidence_score         │
+│     citation_reference       │
+│     generated_at             │
+└──────────────┬───────────────┘
+               │ 1
+               │
+               │
+               │ M
+┌──────────────▼───────────────┐
+│         AUDIT_LOGS           │
+├──────────────────────────────┤
+│ PK  log_id                   │
+│ FK  response_id              │
+│     action_type              │
+│     status                   │
+│     performed_by             │
+│     timestamp                │
+└──────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+                     ACCESSIBILITY VALIDATION MODULE
+═══════════════════════════════════════════════════════════════════════════════
+
+┌──────────────────────────────┐
+│   ACCESSIBILITY_REPORTS      │
+├──────────────────────────────┤
+│ PK  report_id                │
+│     component_name           │
+│     wcag_score               │
+│     violation_count          │
+│     generated_at             │
+└──────────────┬───────────────┘
+               │ 1
+               │
+               │
+               │ M
+┌──────────────▼───────────────┐
+│      WCAG_VIOLATIONS         │
+├──────────────────────────────┤
+│ PK  violation_id             │
+│ FK  report_id                │
+│     violation_type           │
+│     severity                 │
+│     recommendation           │
+└──────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+                         QA AUTOMATION MODULE
+═══════════════════════════════════════════════════════════════════════════════
+
+┌──────────────────────────────┐
+│       TEST_EXECUTIONS        │
+├──────────────────────────────┤
+│ PK  execution_id             │
+│     execution_status         │
+│     browser_name             │
+│     executed_at              │
+└──────────────┬───────────────┘
+               │ 1
+               │
+               │
+               │ M
+┌──────────────▼───────────────┐
+│         TEST_RESULTS         │
+├──────────────────────────────┤
+│ PK  result_id                │
+│ FK  execution_id             │
+│     test_case_name           │
+│     result_status            │
+│     screenshot_url           │
+└──────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+RELATIONSHIP SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+USERS               1 ─────── M AI_QUERIES
+AI_QUERIES          1 ─────── 1 AI_RESPONSES
+AI_RESPONSES        1 ─────── M AUDIT_LOGS
+ACCESSIBILITY_REPORTS 1 ───── M WCAG_VIOLATIONS
+TEST_EXECUTIONS     1 ─────── M TEST_RESULTS
+    </div>
+</section>
+
+  <section class="section">
+    <h2>11. Non-Functional Requirements</h2>
+
+    <table>
+      <tr>
+        <th>Requirement</th>
+        <th>Target</th>
+      </tr>
+      <tr>
+        <td>AI Response Time</td>
+        <td>< 5 seconds</td>
+      </tr>
+      <tr>
+        <td>Availability</td>
+        <td>99.95%</td>
+      </tr>
+      <tr>
+        <td>WCAG Compliance</td>
+        <td>WCAG 2.2 AA</td>
+      </tr>
+      <tr>
+        <td>Security</td>
+        <td>JWT + RLS + CSP + XSS Prevention</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>12. UI/UX Design Requirements</h2>
+
+    <ul>
+      <li>Material Design 3 enterprise dashboard</li>
+      <li>Premium glassmorphism cards</li>
+      <li>Luxury dark airline theme</li>
+      <li>Animated widgets and transitions</li>
+      <li>Neon-gradient headings</li>
+      <li>Responsive enterprise layouts</li>
+      <li>Accessibility-first user experience</li>
+      <li>Framer Motion animations</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>13. Security & Compliance</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h4>Application Security</h4>
+        <ul>
+          <li>JWT Authentication</li>
+          <li>Role-Based Access Control</li>
+          <li>SQL Injection Prevention</li>
+          <li>XSS Protection</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>AI Governance</h4>
+        <ul>
+          <li>Prompt Injection Protection</li>
+          <li>Grounded AI Responses</li>
+          <li>Audit Logging</li>
+          <li>Confidence Validation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>14. Conclusion</h2>
+
+    <p>
+      The Enterprise Airline AI Operations Platform modernizes airline operational workflows through AI-powered baggage intelligence, accessibility validation automation, and automated testing & reporting.
+    </p>
+
+    <p>
+      The solution delivers enterprise-grade governance, compliance-safe AI operations, premium user experience, operational scalability, and futuristic aviation intelligence.
+    </p>
+  </section>
+
+  <div class="footer">
+    © 2026 Enterprise Airline AI Operations Platform • Functional Requirement Document
+  </div>
+
+</div>
+
+</body>
+</html>
